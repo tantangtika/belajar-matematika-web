@@ -27,6 +27,19 @@ html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:
 .app-frame iframe{display:block;width:100%;height:100%;border:0;background:var(--page)}
 @media(max-width:850px){.site-header{height:64px;padding:0 16px}.brand{font-size:16px}.brand img{width:38px;height:38px}.workspace{display:flex;flex-direction:column-reverse;gap:14px;padding:12px;width:100%}.app-area{width:100%}.app-frame{position:relative;top:auto;width:100%;height:calc(100svh - 92px);min-height:560px;border-radius:0}.sidebar{width:100%;height:auto;min-height:0;padding:15px}.sidebar-label{margin-bottom:8px}.side-link{min-height:45px}.side-note{display:none}}
 @media(min-width:851px) and (max-width:1100px){.workspace{grid-template-columns:245px minmax(0,1fr);gap:14px;padding:14px}.sidebar{padding:18px 12px}}
+
+/* Fitur pengunjung, rating, dan komentar */
+.info-section{border-top:1px solid var(--line);margin-top:17px;padding:17px 10px 2px}
+.info-heading{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.info-heading .ico{width:21px;text-align:center;color:#7186a4;font-size:18px}
+.visitor-number{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.7px;color:var(--blue);font-variant-numeric:tabular-nums}
+.info-hint{font-size:11px;line-height:1.5;color:var(--muted);margin:6px 0 10px}
+.rating-summary{display:flex;align-items:center;gap:10px}.rating-summary strong{font-size:27px;line-height:1.2}.stars-display{color:#e5a000;letter-spacing:1px;font-size:16px}
+.rating-bars{display:grid;gap:5px;margin:10px 0 13px}.rating-row{display:grid;grid-template-columns:12px 1fr 22px;align-items:center;gap:7px;font-size:10px;color:var(--muted)}.rating-track{height:6px;background:#e9edf3;border-radius:8px;overflow:hidden}.rating-fill{height:100%;background:#e5a000;border-radius:8px;width:0}.rating-input{display:flex;gap:5px;margin:4px 0 2px}.rating-input button{border:0;background:transparent;color:#cbd5e1;font-size:27px;line-height:1;padding:2px;cursor:pointer}.rating-input button.selected,.rating-input button:hover{color:#e5a000}
+.form-label{display:block;font-size:11px;font-weight:700;color:#52627a;margin:11px 0 5px}.info-section input,.info-section textarea{display:block;width:100%;border:1px solid #dbe2eb;border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);font:12px Arial,Helvetica,sans-serif;outline:none}.info-section textarea{resize:vertical;min-height:68px}.info-section input:focus,.info-section textarea:focus{border-color:#7899cb;box-shadow:0 0 0 2px rgba(40,89,165,.08)}
+.submit-button{margin-top:9px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:10px 13px;cursor:pointer}.submit-button:disabled{opacity:.55;cursor:wait}.comments-list{display:grid;gap:9px;margin-top:12px}.comment-item{border-left:2px solid #d9e3f2;padding:2px 0 3px 9px}.comment-author{font-size:11px;font-weight:700;color:var(--ink)}.comment-date{font-size:10px;color:#94a3b8;margin-left:5px}.comment-body{font-size:12px;line-height:1.5;color:#52627a;margin:4px 0 0;overflow-wrap:anywhere}
+@media(max-width:850px){.info-section{margin-top:13px;padding-top:14px}.visitor-number{font-size:26px}.rating-input button{font-size:29px}.side-note{display:none}}
+
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5850G1EZHK"></script>
@@ -45,9 +58,45 @@ html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:
   <aside class="sidebar" aria-label="Informasi aplikasi">
     <p class="sidebar-label">Informasi</p>
     <a class="side-link" href="#tentang" onclick="bukaTentang(event)"><span class="ico">ⓘ</span><span>Tentang</span></a>
-    <a class="side-link" href="#penilaian" onclick="return false" aria-disabled="true"><span class="ico">☆</span><span>Penilaian &amp; komentar</span><span class="soon">NANTI</span></a>
-    <a class="side-link" href="#pengunjung" onclick="return false" aria-disabled="true"><span class="ico">◉</span><span>Jumlah pengunjung</span><span class="soon">NANTI</span></a>
-    <a class="side-link" href="#komentar" onclick="return false" aria-disabled="true"><span class="ico">☰</span><span>Komentar</span><span class="soon">NANTI</span></a>
+
+    <section class="info-section" id="pengunjung" aria-live="polite">
+      <div class="info-heading"><span class="ico">◉</span><span>Jumlah pengunjung</span></div>
+      <div class="visitor-number" id="visitor-total">—</div>
+      <p class="info-hint" id="visitor-note">Memuat data pengunjung…</p>
+    </section>
+
+    <section class="info-section" id="penilaian">
+      <div class="info-heading"><span class="ico">☆</span><span>Penilaian aplikasi</span></div>
+      <div class="rating-summary">
+        <strong id="rating-average">—</strong>
+        <span class="stars-display" id="rating-stars" aria-label="Belum ada rating">☆☆☆☆☆</span>
+      </div>
+      <p class="info-hint" id="rating-count">Belum ada penilaian</p>
+      <div class="rating-bars" id="rating-bars" aria-label="Distribusi rating"></div>
+      <p class="form-label">Berikan penilaian Anda</p>
+      <div class="rating-input" id="rating-input" role="group" aria-label="Pilih rating 1 sampai 5">
+        <button type="button" data-rating="1" aria-label="1 bintang">★</button>
+        <button type="button" data-rating="2" aria-label="2 bintang">★</button>
+        <button type="button" data-rating="3" aria-label="3 bintang">★</button>
+        <button type="button" data-rating="4" aria-label="4 bintang">★</button>
+        <button type="button" data-rating="5" aria-label="5 bintang">★</button>
+      </div>
+      <p class="info-hint" id="rating-message">Pilih 1–5 bintang. Anda dapat memperbarui penilaian.</p>
+    </section>
+
+    <section class="info-section" id="komentar">
+      <div class="info-heading"><span class="ico">☰</span><span>Komentar &amp; masukan</span></div>
+      <form id="comment-form">
+        <label class="form-label" for="comment-name">Nama (opsional)</label>
+        <input id="comment-name" name="name" type="text" maxlength="50" placeholder="Nama Anda">
+        <label class="form-label" for="comment-text">Komentar</label>
+        <textarea id="comment-text" name="comment" rows="3" maxlength="1000" required placeholder="Tuliskan masukan Anda…"></textarea>
+        <button class="submit-button" id="comment-submit" type="submit">Kirim komentar</button>
+        <p class="info-hint" id="comment-message" role="status">Komentar akan ditampilkan setelah disetujui.</p>
+      </form>
+      <div class="comments-list" id="comments-list"><p class="info-hint">Memuat komentar…</p></div>
+    </section>
+
     <div class="side-note">Gunakan aplikasi di sebelah kanan untuk mulai belajar. Pada HP, aplikasi akan ditampilkan lebih dahulu agar nyaman digunakan.</div>
   </aside>
   <section class="app-area" aria-label="Aplikasi Belajar Matematika">
@@ -92,5 +141,107 @@ function bukaTentang(e){
   if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cfg = {
+    apiKey: "AIzaSyBLwJfPTo7ZgEpLp--41EwaWqWilFMnbyM",
+    authDomain: "belajar-matematika-908cc.firebaseapp.com",
+    projectId: "belajar-matematika-908cc",
+    storageBucket: "belajar-matematika-908cc.firebasestorage.app",
+    messagingSenderId: "368337994548",
+    appId: "1:368337994548:web:11b0dbcd2871f804dbdb61"
+  };
+  let db = null, uid = null;
+  const show = (id, msg) => { const el=$(id); if(el) el.textContent=msg; };
+  const safeDate = value => {
+    try { const d=value && value.toDate ? value.toDate() : null; return d ? d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : ''; }
+    catch (_) { return ''; }
+  };
+  async function loadVisitorCount(){
+    try {
+      const col=db.collection('visitors');
+      let total;
+      try { const snap=await col.count().get(); total=snap.data().count; }
+      catch (_) { const snap=await col.get(); total=snap.size; }
+      // Dokumen counter awal yang dibuat manual bukan kunjungan unik.
+      total=Math.max(0,total-1);
+      show('visitor-total', total.toLocaleString('id-ID'));
+      show('visitor-note','Perangkat/pengunjung anonim yang tercatat');
+    } catch(err) { show('visitor-total','—'); show('visitor-note','Data pengunjung belum dapat dimuat.'); console.warn('visitor count',err); }
+  }
+  async function registerVisitor(){
+    const ref=db.collection('visitors').doc(uid);
+    const snap=await ref.get();
+    if(!snap.exists) await ref.set({createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    await loadVisitorCount();
+  }
+  async function loadRatings(){
+    try {
+      const snap=await db.collection('ratings').get();
+      const counts=[0,0,0,0,0]; let sum=0;
+      snap.forEach(doc=>{const n=Number(doc.data().rating); if(Number.isInteger(n)&&n>=1&&n<=5){counts[n-1]++;sum+=n;}});
+      const total=counts.reduce((a,b)=>a+b,0);
+      show('rating-average',total?(sum/total).toFixed(1):'—');
+      $('rating-stars').textContent=total?('★'.repeat(Math.round(sum/total))+'☆'.repeat(5-Math.round(sum/total))):'☆☆☆☆☆';
+      $('rating-stars').setAttribute('aria-label',total?`Rata-rata ${ (sum/total).toFixed(1) } dari 5 bintang`:'Belum ada rating');
+      show('rating-count',`${total.toLocaleString('id-ID')} penilaian`);
+      $('rating-bars').innerHTML='';
+      for(let n=5;n>=1;n--){
+        const count=counts[n-1], row=document.createElement('div'); row.className='rating-row';
+        const label=document.createElement('span');label.textContent=String(n);
+        const track=document.createElement('div');track.className='rating-track';
+        const fill=document.createElement('div');fill.className='rating-fill';fill.style.width=(total?count/total*100:0)+'%';track.appendChild(fill);
+        const val=document.createElement('span');val.textContent=String(count);
+        row.append(label,track,val);$('rating-bars').appendChild(row);
+      }
+      if(uid){const mine=await db.collection('ratings').doc(uid).get();if(mine.exists)paintRating(Number(mine.data().rating));}
+    } catch(err){show('rating-count','Penilaian belum dapat dimuat.');console.warn('ratings',err);}
+  }
+  function paintRating(n){document.querySelectorAll('#rating-input button').forEach(b=>b.classList.toggle('selected',Number(b.dataset.rating)<=n));}
+  async function sendRating(n){
+    if(!uid)return;
+    show('rating-message','Menyimpan penilaian…');
+    try{await db.collection('ratings').doc(uid).set({rating:n,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});paintRating(n);show('rating-message','Terima kasih! Penilaian Anda tersimpan.');await loadRatings();}
+    catch(err){show('rating-message','Penilaian gagal disimpan. Coba lagi.');console.error(err);}
+  }
+  async function loadComments(){
+    try{
+      const snap=await db.collection('comments').where('status','==','approved').orderBy('createdAt','desc').limit(20).get();
+      const list=$('comments-list');list.innerHTML='';
+      if(snap.empty){const p=document.createElement('p');p.className='info-hint';p.textContent='Belum ada komentar yang ditampilkan.';list.appendChild(p);return;}
+      snap.forEach(doc=>{const d=doc.data(),item=document.createElement('article');item.className='comment-item';const head=document.createElement('div');const author=document.createElement('span');author.className='comment-author';author.textContent=d.name||'Pengunjung';const date=document.createElement('span');date.className='comment-date';date.textContent=safeDate(d.createdAt);head.append(author,date);const body=document.createElement('p');body.className='comment-body';body.textContent=d.text||'';item.append(head,body);list.appendChild(item);});
+    }catch(err){show('comments-list','Komentar belum dapat dimuat.');console.warn('comments',err);}
+  }
+  async function sendComment(event){
+    event.preventDefault();const name=$('comment-name').value.trim()||'Pengunjung';const content=$('comment-text').value.trim();
+    if(!content)return;
+    const btn=$('comment-submit');btn.disabled=true;show('comment-message','Mengirim komentar…');
+    try{await db.collection('comments').add({name,text:content,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});$('comment-text').value='';show('comment-message','Terima kasih. Komentar Anda menunggu persetujuan sebelum ditampilkan.');}
+    catch(err){show('comment-message','Komentar gagal dikirim. Silakan coba lagi.');console.error(err);}
+    finally{btn.disabled=false;}
+  }
+  async function start(){
+    try{
+      if(!window.firebase){throw new Error('Firebase SDK tidak termuat');}
+      if(!firebase.apps.length)firebase.initializeApp(cfg);
+      const auth=firebase.auth();db=firebase.firestore();
+      const result=await auth.signInAnonymously();uid=result.user.uid;
+      await registerVisitor();await loadRatings();await loadComments();
+    }catch(err){
+      show('visitor-total','—');show('visitor-note','Koneksi data belum tersedia.');show('rating-count','Koneksi penilaian belum tersedia.');show('comments-list','Koneksi komentar belum tersedia.');console.error('Firebase initialization',err);
+    }
+  }
+  document.querySelectorAll('#rating-input button').forEach(b=>b.addEventListener('click',()=>sendRating(Number(b.dataset.rating))));
+  $('comment-form').addEventListener('submit',sendComment);
+  start();
+})();
+</script>
+
 </body>
 </html>

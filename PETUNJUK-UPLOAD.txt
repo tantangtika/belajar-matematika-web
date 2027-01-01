@@ -1,10 +1,14 @@
-PAKET WEBSITE BELAJAR MATEMATIKA
+PAKET WEBSITE BELAJAR MATEMATIKA + FIREBASE
 
-Struktur folder harus dipertahankan.
-- index.html adalah halaman website dua kolom.
-- folder app berisi aplikasi asli beserta manifest, ikon, dan service worker PWA.
+Unggah SELURUH isi ZIP ke repository GitHub Pages (branch main, root).
+Pertahankan struktur folder, terutama folder app. File yang sama akan menggantikan versi sebelumnya.
 
-Unggah SELURUH isi paket ke repository GitHub Pages (branch main, root). Jangan hanya mengunggah index.html. Jangan memindahkan isi folder app ke root.
+index.html: halaman utama, Google Analytics, Firebase, pengunjung, rating, komentar.
+folder app: aplikasi matematika asli (tidak diubah).
+sw.js: cache halaman utama versi terbaru.
 
-Alamat website utama: https://tantangtika.github.io/belajar-matematika-web/
-Alamat aplikasi PWA langsung: https://tantangtika.github.io/belajar-matematika-web/app/
+Website: https://tantangtika.github.io/belajar-matematika-web/
+Aplikasi: https://tantangtika.github.io/belajar-matematika-web/app/
+
+Catatan: Firebase memerlukan koneksi internet untuk fitur pengunjung/rating/komentar.
+Komentar baru berstatus pending dan perlu disetujui melalui Firestore Console dengan mengubah field status menjadi approved.
