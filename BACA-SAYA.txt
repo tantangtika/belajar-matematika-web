@@ -1,0 +1,14 @@
+CARA MEMASANG VERSI WEB
+
+1. Unggah SEMUA berkas di folder ini ke satu folder yang sama di hosting beralamat https
+   (misalnya Netlify, GitHub Pages, Firebase Hosting, atau cPanel dengan SSL).
+   Membuka index.html langsung dari memori HP tidak akan bisa dipasang.
+2. Buka alamatnya di HP.
+   Android (Chrome): menu titik tiga > Instal aplikasi, atau Pengaturan di aplikasi > Pasang di layar utama.
+   iPhone (Safari): tombol Bagikan > Tambahkan ke Layar Utama.
+3. Buka dari ikon di layar utama: tampil penuh tanpa bilah alamat.
+4. Android: tekan lama ikon untuk melihat pintasan.
+
+SAAT MEMPERBARUI: unggah berkas baru, lalu naikkan angka VERSI di sw.js.
+
+Ikon sudah memakai desain baru (+ − × ÷).
