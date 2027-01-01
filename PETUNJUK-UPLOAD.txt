@@ -1,0 +1,10 @@
+PAKET WEBSITE BELAJAR MATEMATIKA
+
+Struktur folder harus dipertahankan.
+- index.html adalah halaman website dua kolom.
+- folder app berisi aplikasi asli beserta manifest, ikon, dan service worker PWA.
+
+Unggah SELURUH isi paket ke repository GitHub Pages (branch main, root). Jangan hanya mengunggah index.html. Jangan memindahkan isi folder app ke root.
+
+Alamat website utama: https://tantangtika.github.io/belajar-matematika-web/
+Alamat aplikasi PWA langsung: https://tantangtika.github.io/belajar-matematika-web/app/

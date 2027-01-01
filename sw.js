@@ -1,9 +1,22 @@
-// Naikkan angka VERSI setiap kali mengunggah versi baru
-const VERSI='matematika-v15';
-const ASET=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "s-hitung.png", "s-tantangan.png", "s-rekor.png", "s-atur.png"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(VERSI).then(c=>c.addAll(ASET)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('matematika-')&&x!==VERSI).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-// ambil versi terbaru bila ada internet, pakai simpanan bila offline
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
- e.respondWith(fetch(r).then(res=>{if(res.ok){const salin=res.clone();caches.open(VERSI).then(c=>c.put(r,salin))}return res})
-  .catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||(r.mode==='navigate'?caches.match('index.html'):Response.error()))))});
+const CACHE='bm-site-v2';
+const ASSETS=[
+  './','./index.html','./manifest.webmanifest',
+  './app/','./app/index.html','./app/manifest.webmanifest',
+  './app/icon-192.png','./app/icon-512.png','./app/icon-maskable-512.png',
+  './app/apple-touch-icon.png','./app/s-hitung.png','./app/s-tantangan.png',
+  './app/s-rekor.png','./app/s-atur.png'
+];
+self.addEventListener('install',event=>event.waitUntil(
+  caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())
+));
+self.addEventListener('activate',event=>event.waitUntil(
+  caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('bm-site-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())
+));
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET'||new URL(request.url).origin!==location.origin)return;
+  event.respondWith(fetch(request).then(response=>{
+    if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy));}
+    return response;
+  }).catch(()=>caches.match(request,{ignoreSearch:true}).then(hit=>hit|| (request.mode==='navigate'?caches.match('./index.html'):Response.error()))));
+});
