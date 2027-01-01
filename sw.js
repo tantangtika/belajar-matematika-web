@@ -1,4 +1,4 @@
-const CACHE='bm-site-v2';
+const CACHE='bm-site-v3';
 const ASSETS=[
   './','./index.html','./manifest.webmanifest',
   './app/','./app/index.html','./app/manifest.webmanifest',

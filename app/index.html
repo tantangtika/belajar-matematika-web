@@ -4030,10 +4030,31 @@ html:root[data-skin=putih] body :is(.drawer-btn[aria-expanded=true],details.sub-
 if(window.Capacitor?.isNativePlatform?.())return; // APK tidak memerlukan ini
 const mandiri=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-let tawaran=null,petunjuk=false;
+let tawaran=null,petunjuk=false,menungguInstalasi=false;
+// Bila aplikasi dibuka langsung, gunakan prompt lokal. Bila berada di dalam website,
+// minta halaman utama (parent) menjalankan prompt instalasi browser.
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();tawaran=e});
-addEventListener('appinstalled',()=>{tawaran=null;draw()});
-window.pasangAplikasi=async()=>{if(tawaran){tawaran.prompt();await tawaran.userChoice;tawaran=null}else petunjuk=!petunjuk;draw()};
+addEventListener('appinstalled',()=>{tawaran=null;petunjuk=false;menungguInstalasi=false;draw()});
+addEventListener('message',event=>{
+ if(event.origin!==location.origin || event.source!==window.parent || event.data?.type!=='BM_INSTALL_RESULT')return;
+ menungguInstalasi=false;
+ if(event.data.available && event.data.outcome==='accepted'){petunjuk=false;}
+ else if(!event.data.available || event.data.outcome==='dismissed'){petunjuk=true;}
+ draw();
+});
+window.pasangAplikasi=async()=>{
+ if(tawaran){const prompt=tawaran;tawaran=null;try{await prompt.prompt();const choice=await prompt.userChoice;petunjuk=choice?.outcome!=='accepted';}catch(e){petunjuk=true;}draw();return;}
+ if(window.parent!==window){
+  if(menungguInstalasi)return;
+  menungguInstalasi=true;
+  window.parent.postMessage({type:'BM_INSTALL_REQUEST'},location.origin);
+  // Jika parent tidak dapat menyediakan prompt, tampilkan petunjuk browser.
+  setTimeout(()=>{if(menungguInstalasi){menungguInstalasi=false;petunjuk=true;draw();}},1800);
+  draw();
+  return;
+ }
+ petunjuk=!petunjuk;draw();
+};
 const asli=settings;
 settings=function(){const h=asli.apply(this,arguments);if(mandiri())return h;const id=lang=='id';
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);

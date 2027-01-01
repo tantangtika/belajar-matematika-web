@@ -54,6 +54,35 @@ function bukaTentang(e){
   frame.contentWindow.location.href='app/';
 }
 </script>
-<script>if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
+<script>
+// Pengelola instalasi PWA di halaman utama. Iframe aplikasi meminta prompt melalui postMessage.
+(()=>{
+  let tawaranInstalasi=null;
+  const frame=document.getElementById('bm-app');
+  addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault();
+    tawaranInstalasi=event;
+  });
+  addEventListener('appinstalled',()=>{tawaranInstalasi=null;});
+  addEventListener('message',async event=>{
+    if(event.origin!==location.origin || !frame || event.source!==frame.contentWindow) return;
+    if(event.data?.type!=='BM_INSTALL_REQUEST') return;
+    if(!tawaranInstalasi){
+      frame.contentWindow.postMessage({type:'BM_INSTALL_RESULT',available:false},location.origin);
+      return;
+    }
+    const prompt=tawaranInstalasi;
+    tawaranInstalasi=null;
+    try{
+      await prompt.prompt();
+      const choice=await prompt.userChoice;
+      frame.contentWindow.postMessage({type:'BM_INSTALL_RESULT',available:true,outcome:choice?.outcome||'unknown'},location.origin);
+    }catch(error){
+      frame.contentWindow.postMessage({type:'BM_INSTALL_RESULT',available:false},location.origin);
+    }
+  });
+  if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
 </body>
 </html>

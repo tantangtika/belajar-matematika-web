@@ -1,5 +1,5 @@
 // Naikkan angka VERSI setiap kali mengunggah versi baru
-const VERSI='matematika-v16';
+const VERSI='matematika-v17';
 const ASET=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "s-hitung.png", "s-tantangan.png", "s-rekor.png", "s-atur.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSI).then(c=>c.addAll(ASET)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('matematika-')&&x!==VERSI).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
