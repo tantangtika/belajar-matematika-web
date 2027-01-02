@@ -18,5 +18,3 @@ PENTING: Setelah pembaruan diunggah, tambahkan aturan Firestore untuk koleksi vi
 
 PEMBARUAN APLIKASI
 Jika versi baru tersedia, pengguna akan melihat notifikasi “Pembaruan aplikasi tersedia” dengan tombol “Update Sekarang”. Pengguna dapat memilih Nanti. Tidak perlu membersihkan cache secara manual.
-
-Pembaruan versi: panel informasi dibuat lebih responsif; panel informasi tampil lebih dahulu pada HP; menu Donasi duplikat di dalam Pengaturan aplikasi matematika dihapus. Donasi hanya tersedia dari panel kiri. Cache PWA dinaikkan ke bm-site-v9 dan matematika-v19.
