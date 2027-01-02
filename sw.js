@@ -1,4 +1,4 @@
-const CACHE='bm-site-v6';
+const CACHE='bm-site-v9';
 const ASSETS=[
   './','./index.html','./manifest.webmanifest',
   './app/','./app/index.html','./app/manifest.webmanifest',
@@ -7,8 +7,11 @@ const ASSETS=[
   './app/s-rekor.png','./app/s-atur.png'
 ];
 self.addEventListener('install',event=>event.waitUntil(
-  caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())
+  caches.open(CACHE).then(cache=>cache.addAll(ASSETS))
 ));
+self.addEventListener('message',event=>{
+  if(event.data&&event.data.type==='BM_SKIP_WAITING') self.skipWaiting();
+});
 self.addEventListener('activate',event=>event.waitUntil(
   caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('bm-site-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())
 ));
