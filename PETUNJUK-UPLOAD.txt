@@ -1,20 +1,22 @@
-PAKET WEBSITE BELAJAR MATEMATIKA + FIREBASE
+PEMBARUAN WEBSITE BELAJAR MATEMATIKA
 
-Unggah SELURUH isi ZIP ke repository GitHub Pages (branch main, root).
-Pertahankan struktur folder, terutama folder app. File yang sama akan menggantikan versi sebelumnya.
+1. Ekstrak ZIP ini.
+2. Unggah SELURUH isi folder ke repository GitHub Pages (branch main, root), pertahankan folder app.
+3. File index.html, sw.js, manifest, dan folder app akan memperbarui versi website/aplikasi.
+4. Setelah upload, lakukan commit.
+5. Buka Firebase Console > Firestore Database > Rules. Ganti seluruh isi Rules dengan file FIRESTORE-RULES.txt dari ZIP ini, lalu klik Publish.
 
-index.html: halaman utama, Google Analytics, Firebase, pengunjung, rating, komentar.
-folder app: aplikasi matematika asli (tidak diubah).
-sw.js: cache halaman utama versi terbaru.
+FITUR PEMBARUAN
+- Login Admin Google khusus gudan96edang@gmail.com.
+- Admin dapat melihat dan menghapus komentar.
+- Komentar pengunjung langsung tampil setelah dikirim.
+- Tema halaman website mengikuti tema aplikasi (tmTheme).
+- Email umpan balik diperbarui menjadi gudan96edang@gmail.com.
+- Versi cache website dan aplikasi dinaikkan agar pembaruan terdeteksi.
+- Statistik kunjungan, pengunjung unik, dan rating tetap tersedia.
 
-Website: https://tantangtika.github.io/belajar-matematika-web/
-Aplikasi: https://tantangtika.github.io/belajar-matematika-web/app/
-
-Catatan: Firebase memerlukan koneksi internet untuk fitur pengunjung/rating/komentar.
-Komentar baru berstatus pending dan perlu disetujui melalui Firestore Console dengan mengubah field status menjadi approved.
-
-PENTING: Setelah pembaruan diunggah, tambahkan aturan Firestore untuk koleksi visits. Petunjuknya diberikan di chat.
-
-
-PEMBARUAN APLIKASI
-Jika versi baru tersedia, pengguna akan melihat notifikasi “Pembaruan aplikasi tersedia” dengan tombol “Update Sekarang”. Pengguna dapat memilih Nanti. Tidak perlu membersihkan cache secara manual.
+CATATAN PENTING
+- Provider Google dan Anonymous harus tetap aktif di Firebase Authentication.
+- Domain tantangtika.github.io harus ada di Authorized domains.
+- Komentar lama berstatus pending tidak otomatis ditampilkan oleh tampilan publik yang baru. Admin dapat melihat dan menghapusnya; bila ingin menerbitkan komentar lama, ubah statusnya menjadi approved di Firestore.
+- Teks literal \\n tidak ditemukan pada elemen tampilan halaman di sumber ZIP ini; satu-satunya pemakaian ada pada penyusunan isi email umpan balik. Bagian tersebut sudah dirapikan. Jika setelah update tulisan \\n masih terlihat, kirimkan teks persis di sekitarnya agar sumbernya dapat dilacak.

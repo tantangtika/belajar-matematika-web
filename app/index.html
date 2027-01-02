@@ -3931,7 +3931,7 @@ const APP_INFO={
  nama:'Belajar Matematika',
  versi:'1.0.0',
  pembuat:'anggxtrwn / bimbelgavina',
- email:'anggxtrwn@gmail.com',   // tujuan tombol "Kirim umpan balik"
+ email:'gudan96edang@gmail.com',   // tujuan tombol "Kirim umpan balik"
  situs:'',                          // opsional, mis. https://contoh.com
  tahun:'2026'
 };
@@ -3941,8 +3941,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const adaEmail=()=>/^[^\s@\[\]]+@[^\s@\[\]]+\.[^\s@\[\]]+$/.test(APP_INFO.email);
 window.kirimUmpanBalik=()=>{
  if(!adaEmail()){alert(T2('Alamat email umpan balik belum diatur.','Feedback email address is not set yet.'));return}
- const body=T2('Tulis saran, masalah, atau soal yang keliru di sini:\n\n\n','Write your suggestion, problem, or incorrect question here:\n\n\n')
-  +'—\n'+APP_INFO.nama+' v'+APP_INFO.versi+'\n'+T2('Bahasa','Language')+': '+L()+'\n'+(navigator.userAgent||'');
+ const body=[T2('Tulis saran, masalah, atau soal yang keliru di sini:','Write your suggestion, problem, or incorrect question here:'),'','','—',APP_INFO.nama+' v'+APP_INFO.versi,T2('Bahasa','Language')+': '+L(),(navigator.userAgent||'')].join('\n');
  location.href='mailto:'+APP_INFO.email+'?subject='+encodeURIComponent(APP_INFO.nama+' - '+T2('Umpan balik','Feedback'))+'&body='+encodeURIComponent(body);
 };
 window.tutupTentang=()=>{document.getElementById('tentang')?.remove();document.body.style.overflow=''};
@@ -4160,7 +4159,7 @@ function perKalimat(h){
 .q .kal{display:block;text-wrap:balance}
 .q .kal~.kal{margin-top:6px}
 </style>
-\n<!-- Rating & komentar: formulir langsung di aplikasi dan pengingat berkala -->
+<!-- Rating & komentar: formulir langsung di aplikasi dan pengingat berkala -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -4231,6 +4230,26 @@ function perKalimat(h){
   }catch(e){console.warn('Rating reminder unavailable',e);}
  }
  init();
+})();
+</script>
+<script>
+// Bersihkan teks escape newline yang telanjur tampil sebagai karakter literal pada UI.
+(()=>{
+  const clean=root=>{
+    if(!root)return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      const parent=node.parentElement;
+      if(parent&&parent.closest('script,style,textarea,input'))return;
+      if(node.nodeValue&&node.nodeValue.includes('\\n'))node.nodeValue=node.nodeValue.replace(/\\n/g,' ');
+    });
+  };
+  clean(document.body);
+  new MutationObserver(records=>records.forEach(record=>{
+    if(record.type==='characterData')clean(record.target.parentElement);
+    record.addedNodes?.forEach(node=>{if(node.nodeType===Node.TEXT_NODE){if(node.nodeValue?.includes('\\n'))node.nodeValue=node.nodeValue.replace(/\\n/g,' ');}else if(node.nodeType===Node.ELEMENT_NODE)clean(node);});
+  })).observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
 </script>
 </body></html>
